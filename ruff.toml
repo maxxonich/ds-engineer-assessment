@@ -1,7 +1,7 @@
 line-length = 130
-target-version = "py310"
+target-version = "py312"
 src = ["islands", "regression", "mnist"]
-extend-exclude = ["*.ipynb", "task_in", "main.py"]
+extend-exclude = ["*.ipynb"]
 
 [lint]
 select = ["E", "F", "W", "I", "B", "UP"]

@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install CPU-only torch
-        if: matrix.task != 'islands'
+        if: matrix.task == 'mnist'
         run: pip install torch --index-url https://download.pytorch.org/whl/cpu
       - name: Install requirements
         if: matrix.task != 'islands'

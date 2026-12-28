@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: test lint train predict notebooks
+.PHONY: test lint train predict tune notebooks
 
 test:
 	cd islands && $(PY) -m pytest -q
@@ -16,7 +16,8 @@ train:
 predict:
 	cd regression && $(PY) predict.py
 
+tune:
+	cd regression && $(PY) tune.py
+
 notebooks:
-	cd regression && for nb in analysis; do \
-		$(PY) -m jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 $$nb.ipynb || exit 1; \
-	done
+	cd regression && $(PY) -m nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=-1 analysis.ipynb
