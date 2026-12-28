@@ -16,8 +16,19 @@ _BUILTIN = {
 _CUSTOM: dict[str, Callable[..., DigitClassificationInterface]] = {}
 
 
-def register_algorithm(name: str, factory: Callable[..., DigitClassificationInterface]) -> None:
-    """Register a factory (usually a class implementing the interface) under ``name``."""
+def register_algorithm(
+    name: str,
+    factory: Callable[..., DigitClassificationInterface],
+    *,
+    overwrite: bool = False,
+) -> None:
+    """Register a factory (usually a class implementing the interface) under ``name``.
+
+    A name that is already taken, built-ins included, raises ValueError unless
+    ``overwrite=True``.
+    """
+    if not overwrite and (name in _BUILTIN or name in _CUSTOM):
+        raise ValueError(f"algorithm {name!r} already exists, pass overwrite=True to replace it")
     _CUSTOM[name] = factory
 
 
@@ -48,8 +59,8 @@ class DigitClassifier:
         return model
 
     def predict(self, image: np.ndarray) -> int:
-        """Return the predicted digit for an image of shape (28, 28, 1)."""
-        return int(self.model.predict(image))
+        """Return the digit for a (28, 28, 1) image, uint8 in 0-255 or float in 0-1."""
+        return self.model.predict(image)
 
     def train(self, *args, **kwargs):
         raise NotImplementedError("training is not part of DigitClassifier")

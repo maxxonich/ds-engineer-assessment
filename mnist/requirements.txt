@@ -1,5 +1,5 @@
-numpy
-scikit-learn
-joblib
-torch
-pytest
+numpy==2.5.5
+scikit-learn==1.9.1
+joblib==1.6.0
+torch==2.15.0
+pytest==9.2.0

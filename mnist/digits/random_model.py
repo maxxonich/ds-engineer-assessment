@@ -1,7 +1,7 @@
 """Model that answers with a random digit."""
 import numpy as np
 
-from .interface import DigitClassificationInterface, check_image
+from .interface import DigitClassificationInterface
 
 CROP = 10
 
@@ -18,7 +18,7 @@ class RandomDigitClassifier(DigitClassificationInterface):
         start = (image.shape[0] - CROP) // 2
         return image[start:start + CROP, start:start + CROP, 0]
 
-    def predict(self, image: np.ndarray) -> int:
+    def _predict(self, image: np.ndarray) -> int:
         # The crop is what this "model" would look at; the answer ignores it anyway.
-        self.center_crop(check_image(image))
+        self.center_crop(image)
         return int(self._rng.integers(0, 10))

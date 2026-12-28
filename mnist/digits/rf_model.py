@@ -2,16 +2,20 @@
 import joblib
 import numpy as np
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.exceptions import NotFittedError
+from sklearn.utils.validation import check_is_fitted
 
-from .interface import DigitClassificationInterface, check_image
+from .interface import DigitClassificationInterface
 
 
 class RandomForestDigitClassifier(DigitClassificationInterface):
     """Wraps a fitted scikit-learn forest.
 
     Pass either ``model`` (an already fitted estimator) or ``model_path``
-    (a joblib file). Without either the forest is unfitted and ``predict``
-    raises, because training is out of scope here.
+    (a joblib file). The forest must be trained on pixels scaled to [0, 1],
+    because that is what ``predict`` feeds it. joblib files are pickles, so
+    load only files you trust. Without a fitted forest ``predict`` raises
+    ModelNotLoadedError.
     """
 
     def __init__(self, model: RandomForestClassifier | None = None, model_path: str | None = None):
@@ -26,6 +30,13 @@ class RandomForestDigitClassifier(DigitClassificationInterface):
         """28x28x1 image -> 1-d array of length 784."""
         return image.reshape(-1)
 
-    def predict(self, image: np.ndarray) -> int:
-        vector = self.to_vector(check_image(image))
-        return int(self.model.predict(vector[None, :])[0])
+    @property
+    def is_loaded(self) -> bool:
+        try:
+            check_is_fitted(self.model)
+        except NotFittedError:
+            return False
+        return True
+
+    def _predict(self, image: np.ndarray) -> int:
+        return int(self.model.predict(self.to_vector(image)[None, :])[0])
