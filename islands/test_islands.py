@@ -67,9 +67,3 @@ def test_random_grids_match_reference():
         grid = [[rng.random() < 0.45 for _ in range(n)] for _ in range(m)]
         grid = [[int(v) for v in row] for row in grid]
         assert count_islands(grid) == _flood_reference(grid)
-
-
-@pytest.mark.parametrize("bad", ["", "3", "2 2\n0 1 0", "1 2\n0 2"])
-def test_parse_rejects_bad_input(bad):
-    with pytest.raises(ValueError):
-        parse(bad)

@@ -11,6 +11,8 @@ from __future__ import annotations
 import sys
 from collections.abc import Iterable, Sequence
 
+from islands import read_rows
+
 
 def _find(parent: list[int], x: int) -> int:
     while parent[x] != x:
@@ -20,11 +22,18 @@ def _find(parent: list[int], x: int) -> int:
 
 
 def count_islands_streaming(rows: Iterable[Sequence[int]]) -> int:
-    """Count islands from an iterable of rows. O(M*N*alpha) time, O(N) memory."""
+    """Count islands from an iterable of rows. O(M*N*log N) time at worst, O(N) memory.
+
+    Raises ValueError if the rows have different lengths."""
     total = 0
+    width: int | None = None
     prev: list[int] = []  # label per cell of the previous row, -1 for water
     for row in rows:
         n = len(row)
+        if width is None:
+            width = n
+        elif n != width:
+            raise ValueError("all rows must have the same length")
         # Labels 0..n-1 belong to islands alive in the previous row,
         # labels n.. are opened by this row.
         parent = list(range(2 * n))
@@ -52,16 +61,6 @@ def count_islands_streaming(rows: Iterable[Sequence[int]]) -> int:
         ids: dict[int, int] = {}
         prev = [ids.setdefault(_find(parent, label), len(ids)) if label >= 0 else -1 for label in cur]
     return total
-
-
-def read_rows(stream) -> Iterable[list[int]]:
-    """Yield rows one at a time from 'M N' followed by one matrix row per line."""
-    m, n = map(int, stream.readline().split())
-    for _ in range(m):
-        row = [int(v) for v in stream.readline().split()]
-        if len(row) != n or any(v not in (0, 1) for v in row):
-            raise ValueError(f"expected a row of {n} values 0/1")
-        yield row
 
 
 if __name__ == "__main__":
