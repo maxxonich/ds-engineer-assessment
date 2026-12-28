@@ -33,5 +33,37 @@
       "l2_leaf_reg": 0.002449311915098893,
       "border_count": 254
     }
+  },
+  "tuning": {
+    "lightgbm": {
+      "trials": 20,
+      "first_trial_cv_rmse": 0.004681358590390073,
+      "best_cv_rmse": 0.0029887492729536985,
+      "on_search_bound": {
+        "n_estimators": 1500
+      }
+    },
+    "lightgbm_linear": {
+      "trials": 30,
+      "first_trial_cv_rmse": 0.0004094760837735268,
+      "best_cv_rmse": 8.160887422406863e-05,
+      "on_search_bound": {
+        "min_child_samples": 3
+      }
+    },
+    "xgboost": {
+      "trials": 25,
+      "first_trial_cv_rmse": 0.005169133118825779,
+      "best_cv_rmse": 0.0023866532505339142,
+      "on_search_bound": {
+        "max_depth": 10
+      }
+    },
+    "catboost": {
+      "trials": 20,
+      "first_trial_cv_rmse": 0.0023338954512505824,
+      "best_cv_rmse": 0.001202944024515083,
+      "on_search_bound": {}
+    }
   }
 }

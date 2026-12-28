@@ -1,4 +1,4 @@
-"""Feature engineering shared by the notebooks, train.py and predict.py."""
+"""Feature engineering shared by the notebook, tune.py, train.py and predict.py."""
 import numpy as np
 import pandas as pd
 
@@ -11,6 +11,8 @@ def candidate_features(df: pd.DataFrame) -> pd.DataFrame:
 
     Raw columns, the square of every column and a few extras around columns
     6, 7 and 8, which behave differently from the rest (see analysis.ipynb).
+    The pool was written after the EDA had found the formula, so it is known to
+    contain the right terms.
     """
     raw = df[[c for c in df.columns if c != "target"]]
     # column 8 is binary, so its square would be a copy

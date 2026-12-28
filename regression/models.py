@@ -85,17 +85,20 @@ def rmse(y_true, y_pred) -> float:
 
 
 def split_holdout(df: pd.DataFrame):
-    """Development part (selection, tuning, CV) and a holdout that is only scored at the end."""
+    """Development part (EDA, selection, tuning, CV) and a holdout that no decision is based on."""
     dev, hold = train_test_split(df, test_size=HOLDOUT_SIZE, random_state=HOLDOUT_SEED)
     return dev, hold
 
 
-def cross_validate(name, X, y, params=None, n_splits=5):
-    """K-fold CV. Returns per-fold RMSE and out-of-fold predictions."""
+def cross_validate(name, X, y, params=None, n_splits=5, cv_seed=CV_SEED, seed=0):
+    """K-fold CV. Returns per-fold RMSE and out-of-fold predictions.
+
+    ``cv_seed`` changes the folds, ``seed`` the randomness inside the model.
+    """
     oof = np.zeros(len(X))
     scores = []
-    for tr, va in KFold(n_splits, shuffle=True, random_state=CV_SEED).split(X):
-        model = make_model(name, params).fit(X.iloc[tr], y.iloc[tr])
+    for tr, va in KFold(n_splits, shuffle=True, random_state=cv_seed).split(X):
+        model = make_model(name, params, seed).fit(X.iloc[tr], y.iloc[tr])
         oof[va] = model.predict(X.iloc[va])
         scores.append(rmse(y.iloc[va], oof[va]))
     return np.array(scores), oof
