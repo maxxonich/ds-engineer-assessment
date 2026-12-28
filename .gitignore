@@ -1,0 +1,10 @@
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.pyc
+.venv/
+regression/data/*.csv
+regression/model.joblib
+regression/metrics.json
+regression/optuna_studies.db
+catboost_info/
